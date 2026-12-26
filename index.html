@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oza The Mentalist, pesulap dan mentalist Medan</title>
+<meta name="description" content="Mentalism, close-up magic, dan pertunjukan panggung di Medan. Undang Oza The Mentalist ke acaramu.">
+<meta property="og:title" content="Oza The Mentalist">
+<meta property="og:description" content="Pilih satu kartu dalam hati. Oza akan mengambilnya dari pikiranmu.">
+<meta property="og:url" content="https://ozamind.github.io/">
+<meta property="og:image" content="https://ozamind.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0406">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='1' width='22' height='30' rx='3' fill='%23f6efe6'/><path d='M8 16q8-9 16 0q-8 9-16 0z' fill='%230c0406'/><circle cx='16' cy='16' r='3.4' fill='%23d3182f'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0c0406;--ivory:#f6efe6;--dim:#c9b3ac;--red:#d3182f;--cw:150px;--mx:50%;--my:40%}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--ivory);font:1.125rem/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.say b{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;pointer-events:none}
+header a{pointer-events:auto}
+.logo{font:400 1.5rem Gloock,Georgia,serif;color:var(--ivory);text-decoration:none;transition:opacity .3s}
+.btn,button{font:600 1.0625rem/1.2 "Hanken Grotesk",system-ui,sans-serif;background:var(--ivory);color:var(--night);border:0;border-radius:99px;padding:.85rem 1.5rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,button:hover{background:#fff}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
+#show{height:300vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute}
+#curtain{inset:0;width:100%;height:100%}
+#fig{position:absolute;z-index:20;left:50%;bottom:0;height:88%;aspect-ratio:7/8;transform-origin:50% 40%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+#fig canvas{inset:0;width:100%;height:100%}
+#smooth{mask-composite:add;-webkit-mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 35%,#0000);mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 35%,#0000)}
+.foto #smooth{-webkit-mask:radial-gradient(ellipse 23% 25% at 50% 21%,#000 62%,#0000),radial-gradient(circle 190px at var(--mx) var(--my),#000 35%,#0000);mask:radial-gradient(ellipse 23% 25% at 50% 21%,#000 62%,#0000),radial-gradient(circle 190px at var(--mx) var(--my),#000 35%,#0000)}
+.card{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:5/7;margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)*-.5);transform-style:preserve-3d;will-change:transform}
+.card>*{position:absolute;inset:0;border-radius:calc(var(--cw)*.07);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f{background:linear-gradient(150deg,#fffaf2,#e2d5c8);color:#170a0c;font-family:Gloock,Georgia,serif;display:grid;place-items:center;font-size:calc(var(--cw)*.62);line-height:1}
+.f.r{color:var(--red)}
+.f i{position:absolute;font-style:normal;top:5%;left:9%;font-size:calc(var(--cw)*.23)}
+.f i+i{top:auto;left:auto;bottom:5%;right:9%;transform:rotate(180deg)}
+.k{transform:rotateY(180deg);border:calc(var(--cw)*.045) solid var(--ivory);background:radial-gradient(circle at 50% 50%,var(--ivory) 0 9%,var(--red) 9.5% 17%,#0000 17.5%),repeating-conic-gradient(#8f0d1f 0 25%,#b91328 0 50%) 50%/calc(var(--cw)*.12) calc(var(--cw)*.12)}
+#fx{inset:0;width:100%;height:100%;z-index:42;pointer-events:none}
+.card{pointer-events:none}
+.tap{position:absolute;z-index:46;left:50%;bottom:5svh;translate:-50% 0;opacity:0;visibility:hidden;white-space:nowrap;min-width:17rem;text-align:center;padding:1.15rem 1.75rem}
+#hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(90deg,#ff7f88 var(--q,0%),var(--ivory) 0);transition:scale .25s}
+#hold.on{scale:.95}
+.intro,.say{position:absolute;z-index:45}
+.intro{inset:auto 1.5rem 1.75rem;display:flex;justify-content:space-between;align-items:end;gap:2rem}
+h1{font-size:clamp(3.6rem,12.2vw,12.5rem);line-height:.84;text-shadow:0 0 50px #0c0406}
+.intro p{max-width:17ch;font-size:clamp(1.1rem,1.6vw,1.4rem);line-height:1.35;padding-bottom:.3em;text-shadow:0 0 14px #0c0406,0 0 6px #0c0406}
+.say{left:1.5rem;right:1.5rem;top:12svh;text-align:center;opacity:0;visibility:hidden}
+.say b{display:block;font-size:clamp(2.6rem,7.2vw,6.75rem);text-shadow:0 0 40px #0c0406,0 0 12px #0c0406}
+.say span{display:block;text-wrap:balance;margin-top:.9rem;font-size:clamp(1.1rem,1.7vw,1.45rem);text-shadow:0 0 12px #0c0406,0 0 4px #0c0406}
+.acts{padding:clamp(6rem,14vw,12rem) 0}
+.acts h2{font-size:clamp(2.75rem,7vw,6.5rem);max-width:13ch}
+.lead{max-width:44ch;margin-top:1.75rem;font-size:1.3rem;line-height:1.5;color:var(--dim)}
+.act{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:clamp(5rem,11vw,10rem)}
+.act:nth-of-type(even){grid-template-columns:5fr 7fr}
+.act:nth-of-type(even) canvas{order:2}
+.act canvas{width:100%;aspect-ratio:7/5}
+.act h3{font-size:clamp(2.4rem,4.6vw,4.25rem)}
+.act p{margin-top:1.25rem;max-width:42ch;color:var(--dim)}
+.proof{padding-bottom:clamp(6rem,14vw,12rem)}
+.proof h2{font-size:clamp(2.75rem,7vw,6.5rem);max-width:12ch}
+.pics{width:100vw;margin:clamp(2.5rem,6vw,5rem) 0 0 calc(50% - 50vw);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pics.drag{cursor:grabbing}
+.reel{display:flex;width:max-content;will-change:transform}
+.pics figure{flex:none;width:clamp(290px,40vw,600px);margin-right:clamp(1rem,2vw,1.75rem)}
+.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#25090e}
+figure figcaption{margin-top:.8rem;color:var(--dim);line-height:1.4}
+figcaption b{color:var(--ivory);font-weight:600;display:block}
+.film{margin-top:clamp(4rem,9vw,8rem)}
+.film h3{font-size:clamp(2.4rem,4.6vw,4.25rem);max-width:16ch}
+.film p{margin:1.25rem 0 2.25rem;max-width:48ch;color:var(--dim)}
+.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+#booking{background:var(--red);padding:clamp(5rem,11vw,9rem) 0 2rem}
+#booking h2{font-size:clamp(2.75rem,7vw,6.5rem);max-width:12ch}
+form{font:400 clamp(1.6rem,3.3vw,2.9rem)/1.65 Gloock,Georgia,serif;margin:clamp(2rem,5vw,4rem) 0 2.5rem;max-width:26em}
+form input,form select{font:inherit;line-height:1.2;color:var(--ivory);background:none;border:0;border-bottom:2px solid var(--ivory);border-radius:0;padding:0 .1em;max-width:100%;color-scheme:dark}
+form option{color:#170a0c;background:#fff;font:1rem sans-serif}
+form ::placeholder{color:#ffd3cf;opacity:1}
+#kota{width:6.2em}#tamu{width:3.4em}#tgl{width:7em}
+.go{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.line{background:none;color:var(--ivory);box-shadow:inset 0 0 0 2px var(--ivory)}
+.line:hover{background:#b01026}
+footer{margin-top:clamp(4rem,9vw,8rem);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer a{color:inherit}
+@media(max-width:720px){
+.intro{flex-direction:column-reverse;align-items:start;gap:1rem}.intro p{max-width:26ch}
+h1{font-size:21vw}#fig{height:68%;bottom:14%}.say{top:11svh}
+.act,.act:nth-of-type(even){grid-template-columns:1fr}.act:nth-of-type(even) canvas{order:0}}
+</style>
+</head>
+<body>
+<header><a class="logo" id="logo" href="#top">Oza</a><a class="btn" href="#booking">Undang Oza</a></header>
+<main id="top">
+<section id="show"><div class="stage" id="stage">
+<canvas id="curtain" aria-hidden="true"></canvas>
+<div id="fig" aria-hidden="true"><canvas id="dots"></canvas><canvas id="smooth"></canvas></div>
+<div class="intro" id="intro"><h1>Oza The<br>Mentalist</h1><p>Mentalist dari Medan. Gulir, lalu biarkan aku membaca pikiranmu.</p></div>
+<div class="say"><b>Pilih satu kartu</b><span>Dalam hati saja. Jangan disebut, jangan ditunjuk.</span></div>
+<div class="say"><b>Pikirkan kartumu</b><span>Jangan lepas dulu. Aku sedang mencarinya.</span></div>
+<div class="say"><b>Kukocok dulu</b><span>Biar adil. Kartumu tetap di pikiranmu.</span></div>
+<div class="say" aria-live="polite"><b>Kartumu kuambil</b><span>Cari saja. Sudah tidak ada, kan?</span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="tap" id="hold" type="button">Sudah? Tahan di sini</button>
+<button class="tap" id="share" type="button">Coba ke temanmu</button>
+</div></section>
+
+<section class="acts wrap">
+<h2>Itu baru lewat layar</h2>
+<p class="lead">Di acaramu, yang kubaca pikiran tamumu sendiri, dan mereka melihatnya langsung.</p>
+<article class="act"><canvas data-art="mind" aria-hidden="true"></canvas><div><h3>Mentalism</h3><p>Tamu memikirkan sebuah nama, angka, atau kenangan. Aku yang menyebutkannya. Yang diingat orang sesudahnya bukan triknya, tapi momen saat rahasianya terucap.</p></div></article>
+<article class="act"><canvas data-art="cards" aria-hidden="true"></canvas><div><h3>Close-up</h3><p>Kartu dan benda kecil, sejengkal dari mata tamu. Aku berkeliling dari meja ke meja, jadi cocok untuk resepsi, makan malam, dan acara yang butuh pencair suasana.</p></div></article>
+<article class="act"><canvas data-art="stage" aria-hidden="true"></canvas><div><h3>Panggung</h3><p>Satu pertunjukan untuk seluruh ruangan, dengan penonton yang ikut naik ke panggung. Cocok untuk gathering kantor, acara kampus, dan malam puncak.</p></div></article>
+</section>
+
+<section class="proof wrap">
+<h2>Sudah pernah di depan mereka</h2>
+<div class="pics" id="pics"><div class="reel">
+<figure><img src="kaskus.jpg" loading="lazy" alt="Oza memainkan kartu di samping pembawa acara di panggung Kaskus"><figcaption><b>Kaskus, Medan</b>Main kartu bareng pembawa acara, 2017</figcaption></figure>
+<figure><img src="sabtu.jpg" loading="lazy" alt="Oza berbicara dengan mikrofon sambil memegang kertas putih"><figcaption><b>SabTu, Fun Talk</b>Kreativitas tanpa batas</figcaption></figure>
+<figure><img src="sindotv.jpg" loading="lazy" style="object-position:60%" alt="Oza menjadi tamu acara Kongkow di SINDO TV Medan"><figcaption><b>SINDO TV Medan</b>Tamu acara Kongkow, tema Magic Tricks</figcaption></figure>
+<figure><img src="blogfest.jpg" loading="lazy" alt="Oza di panggung ulang tahun Blogger Medan"><figcaption><b>Blog Fest 2</b>Ulang tahun Blogger Medan, 12 Februari 2017</figcaption></figure>
+</div></div>
+<div class="film"><h3>Sulap untuk orang yang belum kukenal</h3><p>Tantangan dari Akbar Aldi di Lapangan Merdeka: datangi orang asing, lalu buat mereka terheran-heran.</p><iframe src="https://www.youtube-nocookie.com/embed/DepoRGtRsSY" title="Video sulap Oza bersama orang yang tidak dikenal" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</section>
+</main>
+
+<section id="booking"><div class="wrap">
+<h2>Sekarang giliran acaramu</h2>
+<form id="form">Halo Oza, aku mau mengundangmu ke
+<select id="acara" aria-label="Jenis acara"><option>gathering kantor</option><option>resepsi pernikahan</option><option>acara kampus</option><option>ulang tahun</option><option>acara brand</option><option>acara lain</option></select>
+di <input id="kota" aria-label="Kota" placeholder="kota mana" autocomplete="address-level2">
+tanggal <input id="tgl" type="date" aria-label="Tanggal acara">
+untuk sekitar <input id="tamu" type="number" min="1" inputmode="numeric" aria-label="Jumlah tamu" placeholder="100"> tamu.</form>
+<div class="go"><button type="submit" form="form">Buka di email</button><button class="line" type="button" id="copy">Salin pesan</button></div>
+<footer><a href="mailto:pedastv@gmail.com">pedastv@gmail.com</a><span>Medan, Sumatera Utara</span><span>© 2026 Oza The Mentalist</span></footer>
+</div></section>
+
+<script>
+/* Foto utama, dan garis potong yang memisahkan orang dari dinding */
+const FOTO='oza.jpg',SIL='M471 122L454 131L432 149L413 169L413 172L405 178L402 187L395 192L395 198L388 206L386 218L383 220L380 230L378 250L375 254L379 328L369 330L366 334L366 343L372 350L379 368L383 399L387 408L396 452L405 474L427 504L428 546L401 587L352 602L303 623L260 638L169 660L159 666L149 666L140 676L131 699L123 748L103 816L81 910L59 980L42 1058L42 1118L38 1159L24 1476L1002 1476L1008 1239L1006 1136L1011 1064L1000 993L999 973L980 883L974 840L964 799L959 766L958 740L948 689L939 673L930 668L918 668L914 665L875 656L803 631L744 608L707 590L684 584L676 578L654 547L643 538L644 496L660 471L670 435L679 431L685 423L690 404L690 393L698 373L704 339L704 327L701 324L693 324L694 321L691 252L687 230L681 219L676 202L658 178L649 175L645 169L638 166L616 144L586 125L566 116L550 112L507 111Z';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>{const x=clamp((p-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const paper=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* Gambar apa pun menjadi titik-titik cahaya */
+function halftone(src,out,W,H,step,solid){
+  const d=Math.min(2,devicePixelRatio||1),n=Math.ceil(W/step),m=Math.ceil(H/step),s=paper(n,m),x=s.getContext('2d');
+  x.drawImage(src,0,0,n,m);const q=x.getImageData(0,0,n,m).data;
+  out.width=W*d;out.height=H*d;const o=out.getContext('2d');o.scale(d,d);
+  if(solid){o.drawImage(src,0,0,W,H);o.globalCompositeOperation='source-in';o.fillStyle='#0c0406';o.fillRect(0,0,W,H);o.globalCompositeOperation='source-over'}
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+    const k=(j*n+i)*4,a=q[k+3]/255,v=Math.max(q[k],q[k+1],q[k+2])/255*a;if(v<.05)continue;
+    const g=1/Math.max(.35,v);o.fillStyle=`rgb(${Math.min(255,q[k]*g)},${Math.min(255,q[k+1]*g)},${Math.min(255,q[k+2]*g)})`;
+    o.beginPath();o.arc((i+.5)*step,(j+.5)*step,step*.6*Math.sqrt(v),0,7);o.fill();
+  }
+}
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)};
+
+function eye(x,s){
+  x.fillStyle='#170a0c';x.beginPath();x.moveTo(-s,0);x.quadraticCurveTo(0,-s*1.05,s,0);x.quadraticCurveTo(0,s*1.05,-s,0);x.fill();
+  x.fillStyle='#f6efe6';x.beginPath();x.moveTo(-s*.84,0);x.quadraticCurveTo(0,-s*.82,s*.84,0);x.quadraticCurveTo(0,s*.82,-s*.84,0);x.fill();
+  x.fillStyle='#d3182f';x.beginPath();x.arc(0,0,s*.37,0,7);x.fill();
+  x.fillStyle='#170a0c';x.beginPath();x.arc(0,0,s*.18,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(s*.12,-s*.13,s*.07,0,7);x.fill();
+}
+function figure(){
+  const c=paper(1050,1200),x=c.getContext('2d');x.scale(1.5,1.5);
+  const body=new Path2D('M0 800C8 640 40 575 150 535C225 508 285 492 292 440L292 370L408 370L408 440C415 492 475 508 550 535C660 575 692 640 700 800Z');
+  const head=new Path2D('M350 92C448 92 470 170 462 262C456 345 408 425 350 425C292 425 244 345 238 262C230 170 252 92 350 92Z');
+  const lit=(p,base)=>{x.save();x.clip(p);x.fillStyle=base;x.fillRect(0,0,700,800);x.filter='blur(16px)';x.lineWidth=30;
+    let g=x.createLinearGradient(0,0,700,0);g.addColorStop(0,'#ffb98f');g.addColorStop(.42,'#5a0f1a');g.addColorStop(.6,'#5a0f1a');g.addColorStop(1,'#ff4a55');x.strokeStyle=g;x.stroke(p);x.restore()};
+  lit(body,'#160a0d');
+  x.fillStyle='#e9ded2';x.beginPath();x.moveTo(296,462);x.lineTo(350,640);x.lineTo(404,462);x.lineTo(350,492);x.fill();
+  x.fillStyle='#7d0e1d';x.beginPath();x.moveTo(338,498);x.lineTo(362,498);x.lineTo(372,600);x.lineTo(350,640);x.lineTo(328,600);x.fill();
+  x.lineWidth=3;x.strokeStyle='#8c4a48';x.fillStyle='#241014';
+  for(const s of[1,-1]){x.save();x.translate(350,0);x.scale(s,1);x.beginPath();x.moveTo(56,458);x.lineTo(128,520);x.lineTo(104,560);x.lineTo(132,580);x.lineTo(4,790);x.lineTo(0,640);x.closePath();x.fill();x.stroke();x.restore()}
+  lit(head,'#1a0c0f');
+  x.save();x.translate(350,268);x.rotate(-.1);x.shadowColor='#000';x.shadowBlur=60;x.shadowOffsetY=20;
+  const g=x.createLinearGradient(-110,-150,110,150);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#cdb9aa');x.fillStyle=g;rr(x,-104,-146,208,292,14);x.fill();
+  x.shadowColor='#0000';eye(x,76);
+  x.restore();
+  return c;
+}
+function curtain(w,h){
+  const c=paper(Math.ceil(w/8),Math.ceil(h/8)),x=c.getContext('2d'),I=x.createImageData(c.width,c.height),small=w<720;
+  for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++){
+    const u=(i/c.width-.5)*w/900,v=j/c.height,f=.5+.5*Math.sin(u*26+Math.sin(u*7)*1.6+v*.35),s=Math.exp(-((u/(small?.42:.62))**2+((v-.36)/.5)**2));
+    const l=.035+.1*f+s*(.12+.62*f*f),k=(j*c.width+i)*4;I.data[k]=Math.min(255,l*300);I.data[k+1]=l*l*70;I.data[k+2]=l*l*85;I.data[k+3]=255}
+  x.putImageData(I,0,0);return c;
+}
+const art={
+  mind(x){
+    x.save();x.translate(350,250);x.rotate(-.09);
+    let g=x.createLinearGradient(-230,-150,230,150);g.addColorStop(0,'#fff6ea');g.addColorStop(1,'#a88d80');x.fillStyle=g;x.fillRect(-235,-150,470,300);
+    x.fillStyle='#6d5148';x.beginPath();x.moveTo(-235,-150);x.lineTo(0,52);x.lineTo(235,-150);x.fill();
+    g=x.createLinearGradient(0,-150,0,40);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#cbb5a8');x.fillStyle=g;x.beginPath();x.moveTo(-222,-150);x.lineTo(0,34);x.lineTo(222,-150);x.fill();
+    x.fillStyle='#d3182f';x.beginPath();x.arc(0,34,50,0,7);x.fill();x.fillStyle='#4a0610';x.beginPath();x.arc(0,34,36,0,7);x.fill();
+    x.fillStyle='#ff5a68';x.font='52px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('♠\uFE0E',0,37);x.restore()},
+  cards(x){
+    ['♠','♥','♣','♦','♠'].forEach((s,i)=>{x.save();x.translate(350,640);x.rotate((i-2)*.27);
+      const g=x.createLinearGradient(-90,-540,90,-540);g.addColorStop(0,'#6b4f48');g.addColorStop(.35,'#fff6ea');g.addColorStop(1,'#d8c5b8');x.fillStyle=g;rr(x,-92,-560,184,260,12);x.fill();
+      x.fillStyle=i%2?'#d3182f':'#170a0c';x.textAlign='center';x.textBaseline='middle';x.font='130px serif';x.fillText(s+'\uFE0E',0,-428);x.font='44px serif';x.fillText(s+'\uFE0E',-64,-528);x.restore()})},
+  stage(x){
+    for(const[a,b,col]of[[90,250,'#ff4a55'],[610,450,'#ff4a55'],[350,350,'#ffe2c0']]){const g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,col);g.addColorStop(1,'#3a0710');x.globalAlpha=.55;x.fillStyle=g;x.beginPath();x.moveTo(a-8,0);x.lineTo(a+8,0);x.lineTo(b+110,400);x.lineTo(b-110,400);x.fill()}
+    x.globalAlpha=1;x.fillStyle='#ffe9d2';x.beginPath();x.ellipse(350,392,200,24,0,0,7);x.fill();
+    x.fillStyle='#0c0406';x.beginPath();x.arc(350,196,25,0,7);x.fill();rr(x,314,226,72,92,22);x.fill();x.fillRect(320,300,26,94);x.fillRect(354,300,26,94);
+    x.lineWidth=20;x.lineCap='round';x.strokeStyle='#0c0406';x.beginPath();x.moveTo(322,240);x.lineTo(262,180);x.moveTo(378,240);x.lineTo(438,180);x.stroke();
+    for(let i=0;i<9;i++){const X=i*88-2,Y=478+(i%2)*14;x.fillStyle='#0c0406';x.beginPath();x.arc(X,Y,40,0,7);x.fill();x.lineWidth=7;x.strokeStyle='#c22738';x.beginPath();x.arc(X,Y,38,Math.PI*1.12,Math.PI*1.88);x.stroke()}}
+};
+
+/* Kartu: enam di depan mata, enam lagi hanya punggungnya */
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+const A=shuffle(['K♠','Q♥','J♣','K♦','Q♣','J♥']),B=shuffle(['K♣','Q♦','J♠','K♥','Q♠','J♦']),hole=Math.floor(Math.random()*6);
+const face=c=>`<i>${c[0]}</i><i>${c[0]}</i>${c[1]}\uFE0E`,paint=(el,c)=>{el.className='f'+('♥♦'.includes(c[1])?' r':'');el.innerHTML=face(c)};
+const cards=Array.from({length:12},(_,i)=>{const e=document.createElement('div');e.className='card';e.setAttribute('aria-hidden','true');e.innerHTML='<div class="f"></div><div class="k"></div>';$('#stage').append(e);if(i%2==0)paint(e.firstChild,A[i/2]);else{e.firstChild.className='k';e.firstChild.style.transform='none'}return e});
+const says=$$('.say'),vis=[0,0,0,0],S=3;
+let W,H,small,cw,person,tx=0,ty=0,px=0,py=0,lastW=0;
+let ps=0,q=0,hold=false,auto=false,done=false,d=0,spin=0,last=0,swapped=false,dust=null,buzz=0,drawn=false;
+
+function size(){
+  W=innerWidth;H=$('#stage').clientHeight;small=W<720;
+  cw=small?Math.min(W*.25,H*.15):Math.min(W*.118,H*.25);
+  document.documentElement.style.setProperty('--cw',cw+'px');
+  const fd=Math.min(2,devicePixelRatio||1),fx=$('#fx');fx.width=W*fd;fx.height=H*fd;fx.getContext('2d').scale(fd,fd);
+  if(W===lastW)return;lastW=W;
+  halftone(curtain(W,H),$('#curtain'),W,H,8);
+  const r=$('#fig'),fw=r.offsetWidth,fh=r.offsetHeight,s=$('#smooth');
+  halftone(person,$('#dots'),fw,fh,small?4:5.5,true);
+  s.width=person.width;s.height=person.height;s.getContext('2d').drawImage(person,0,0);
+  $$('[data-art]').forEach(c=>{const o=paper(700,500);art[c.dataset.art](o.getContext('2d'));halftone(o,c,700,500,small?8:6)});
+}
+/* Kocokan riffle: dek dibelah dua lalu saling menyela, tiga kali */
+const order=[[...Array(12).keys()]];for(let k=0;k<3;k++)order.push(order[k].map(s=>s<6?s*2:(s-6)*2+1));
+function deck(n){
+  const v=clamp((d-.7)/1.95)*3,k=Math.min(2,Math.floor(v)),u=v-k,a=order[k][n],b=order[k+1][n],f=.36+b/11*.3,
+    back=seg(u,f,f+.32),open=calm?0:seg(u,0,.32)*(1-back),side=a<6?-1:1,s=mix(a,b,back);
+  return{x:side*cw*.64*open+s*.8-4.4,y:(small?H*.06+cw*.79:H*.17)-s*1.7+9-Math.sin(back*Math.PI)*cw*.16,r:side*9*open,z:30+(u<.36?a:b)};
+}
+/* Punggung kartu berubah menjadi titik-titik */
+function shatter(cx,cy,w){
+  const n=22,m=31,h=w*1.4,g=w/n;dust=[];
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+    const u=(i+.5)/n-.5,v=(j+.5)/m-.5,edge=i<1||j<1||i>n-2||j>m-2,r=Math.hypot(u,v*1.4);
+    dust.push({x:cx+u*w,y:cy+v*h,r:g*.5,c:edge||r<.09?'#f6efe6':(i+j>>1)%2?'#d3182f':'#a01024',w:(j/m)*.45+Math.random()*.25,a:Math.random()*6.28,k:30+Math.random()*90})}
+}
+function effects(t,glow){
+  if(!glow&&!dust){if(drawn){$('#fx').getContext('2d').clearRect(0,0,W,H);drawn=false}return}
+  drawn=true;const x=$('#fx').getContext('2d'),hx=W/2-px*14,hy=H*(small?.385:.4);x.clearRect(0,0,W,H);
+  if(glow&&!done&&!calm){x.fillStyle='#f6efe6';for(let k=0;k<4;k++){const f=(t*.55+k/4)%1,R=H*(.14+.42*(1-f));x.globalAlpha=glow*Math.sin(f*Math.PI)*.55;for(let i=0;i<64;i++){const a=i/64*6.2832+k*.3+t*.25;x.beginPath();x.arc(hx+Math.cos(a)*R,hy+Math.sin(a)*R,1+f*1.4,0,7);x.fill()}}}
+  if(dust){const age=d-S-1.3;let live=false;x.globalAlpha=1;for(const o of dust){const u=clamp((age-o.w)/1.05);if(u>=1)continue;live=true;const e=u*u*(3-2*u),s=Math.sin(u*Math.PI)*o.k;x.fillStyle=o.c;x.beginPath();x.arc(mix(o.x,hx,e)+Math.cos(o.a+u*5)*s,mix(o.y,hy,e)+Math.sin(o.a+u*5)*s*.7,o.r*(1-e*.75),0,7);x.fill()}if(!live)dust=null}
+  x.globalAlpha=1;
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;const ease=k=>1-Math.exp(-k*dt);
+  const box=$('#show').getBoundingClientRect();if(box.bottom<0){hold=false;return}
+  ps+=(clamp(-box.top/(box.height-H))-ps)*ease(calm?60:7);
+  px+=(tx-px)*ease(4);py+=(ty-py)*ease(4);
+  const p=ps,t=calm?.6:now/1000,land=seg(p,.05,.5),ready=land>.96;
+  if(done)d+=dt;
+  else{
+    q=clamp(q+((hold||auto)&&ready?dt/2.8:-dt*1.5));
+    if(hold&&q>buzz){buzz+=.12;navigator.vibrate?.(8+q*22)}if(!q)buzz=0;
+    if(q>=1){done=true;hold=auto=false;navigator.vibrate?.([30,950,50,600,50,600,50])}
+  }
+  const dd=done?Math.max(0,d-S):0;
+  if(done&&d>.9&&!swapped){swapped=true;for(let i=0;i<6;i++)paint(cards[i*2].firstChild,B[i])}
+  const ring=calm?0:done?1-seg(d,0,.7):seg(q,.08,.45),glow=done?1-seg(dd,1.6,2.8):q,close=seg(dd,1.5,2.2);
+  spin+=calm?0:dt*(.16+ring*(.9+q*3.6));
+  const at=land*(1-ring),R=(small?W*.42:Math.min(W*.36,H*.72))*(1-ring*.12);
+  const dim=done?1-.6*seg(dd,.7,1.25)*(1-seg(dd,1.9,2.5)):1;
+  cards.forEach((c,n)=>{
+    const a=n/12*Math.PI*2+spin,z=Math.sin(a),i=n>>1,main=n%2===0;
+    const ox=Math.cos(a)*R+px*18*z,oy=(small?-H*.12:-H*.08)+land*H*(small?.1:.13)+z*H*(small?.15:.2)+Math.sin(a*3+n)*H*.07*(1-ring*.7)+(calm?0:Math.sin(t+n)*6),os=(small?.72:.68)+z*.24,or=-Math.cos(a)*48*(1-ring*.4)+(main?0:180);
+    let x,y,s,r,o=1,zi,rz=Math.sin(a*2)*9*(main?1-at:1);
+    const stack=w=>{const k=seg(d,0,.7)*w,g=deck(n);x=mix(x,g.x,k);y=mix(y,g.y,k);s=mix(s,1.1,k);r=mix(r,180,k);rz=mix(rz,g.r,k);if(k>.5)zi=g.z};
+    if(main){
+      const j=i>hole?i-1:i,gap=cw*(small?1.14:1.16),col=small?mix(i%3-1,j<3?j-1:j-3.5,close):mix(i-2.5,j-2,close),row=small?mix(i>2?1:0,j>2?1:0,close):0;
+      const turn=done?180*(1-seg(dd,2.1+j*.1,2.75+j*.1)):180*seg(q,i*.02,i*.02+.16);
+      x=mix(ox,col*gap,at);y=mix(oy,small?H*.06+row*cw*1.58:H*.17,at);s=mix(os,1,at);r=mix(or,0,at)+turn;zi=at>.5?40:z>0?30:10;
+      if(done&&d<S+.6)stack(1-seg(d,2.65+i*.07,3.15+i*.07));
+      if(i===hole&&done){
+        const e=seg(dd,.65,1.25),cy=small?H*.06+cw*.79:H*.17;x=mix(x,0,e);y=mix(y,cy,e);s=mix(s,small?1.35:1.18,e);r=mix(r,180,e);zi=41;
+        if(dd>1.3){o=0;if(!c.gone){c.gone=true;navigator.vibrate?.([40,60,120]);shatter(W/2,H/2+cy,cw*(small?1.35:1.18))}}
+      }
+    }else{x=ox*(1+land*2.2);y=oy-land*H*.25;s=os;r=or;o=1-land;zi=z>0?30:10;if(done&&d<S){stack(1);o=Math.max(o,seg(d,0,.4)*(1-seg(d,2.6,2.85)))}}
+    c.style.zIndex=zi;for(const k of c.children){k.style.opacity=o;k.style.filter=at<.5&&z<0?`brightness(${.95+z*.55})`:dim<1&&i!==hole?`brightness(${dim})`:'none'}c.style.visibility=o<.01?'hidden':'visible';
+    c.style.transform=`perspective(1100px) translate3d(${x}px,${y}px,0) rotateZ(${rz}deg) rotateY(${r}deg) scale(${s})`;
+  });
+  effects(t,glow);
+  $('#fig').style.transform=`translate(calc(-50% + ${px*-14}px),${py*-8+land*H*(small?.055:.1)}px) scale(${1-land*(small?.15:.2)+glow*.05})`;
+  $('#fig').style.filter=land?`brightness(${1-land*(.3-glow*.35)})`:'none';$('#curtain').style.opacity=.85-land*(.5+glow*.15);
+  const w=1-seg(p,.03,.2);$('#intro').style.opacity=w;$('#intro').style.visibility=w<.01?'hidden':'visible';$('#logo').style.opacity=w>.5?0:1;
+  const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible'},on=land>.8;
+  [on&&!done&&q<.05,on&&!done&&q>=.05,on&&done&&d>.2&&d<S+.7,on&&dd>2.5].forEach((v,i)=>{vis[i]+=((v?1:0)-vis[i])*ease(v?5:12);show(says[i],vis[i])});
+  show($('#hold'),done?0:Math.min(1,(vis[0]+vis[1])*2));$('#hold').style.setProperty('--q',q*100+'%');$('#hold').classList.toggle('on',hold);show($('#share'),vis[3]);
+  if(!calm&&!hover){root.setProperty('--mx',50+Math.sin(t*.5)*30+'%');root.setProperty('--my',42+Math.cos(t*.37)*24+'%')}
+}
+const root=$('#fig').style;let hover=false;
+addEventListener('pointermove',e=>{if(!W||e.pointerType==='touch')return;hover=true;tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;const b=$('#fig').getBoundingClientRect();root.setProperty('--mx',(e.clientX-b.left)/b.width*100+'%');root.setProperty('--my',(e.clientY-b.top)/b.height*100+'%')});
+
+/* Tahan untuk membaca pikiran; keyboard cukup menekan sekali */
+$('#hold').onpointerdown=e=>{if(e.button)return;hold=true;try{e.target.setPointerCapture(e.pointerId)}catch{}};
+for(const k of['pointerup','pointercancel','lostpointercapture'])$('#hold').addEventListener(k,()=>hold=false);
+$('#hold').oncontextmenu=e=>e.preventDefault();$('#hold').onclick=e=>{if(!e.detail)auto=true};
+addEventListener('blur',()=>hold=false);
+$('#share').onclick=async()=>{const s={title:'Oza The Mentalist',text:'Pilih satu kartu dalam hati. Oza bakal mengambilnya dari pikiranmu.',url:'https://ozamind.github.io/'};if(navigator.share)try{await navigator.share(s)}catch{}else try{await navigator.clipboard.writeText(s.text+' '+s.url);$('#share').textContent='Link tersalin, kirim ke temanmu'}catch{prompt('Salin link ini:',s.url)}};
+
+/* Slider foto: jalan sendiri, berhenti saat disentuh, bisa digeser */
+{
+  const box=$('#pics'),reel=box.firstElementChild,set=[...reel.children];
+  for(let k=0;k<2;k++)for(const f of set){const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');reel.append(c)}
+  reel.querySelectorAll('img').forEach(i=>{i.loading='eager';i.draggable=false});
+  let x=0,v=0,over=false,drag=false,lx=0,lt=0,prev=0,seen=false;
+  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
+  box.onpointerenter=e=>over=e.pointerType==='mouse';box.onpointerleave=()=>over=false;
+  box.onpointerdown=e=>{if(e.button)return;drag=true;lx=e.clientX;lt=performance.now();v=0;box.setPointerCapture(e.pointerId);box.classList.add('drag')};
+  box.onpointermove=e=>{if(!drag)return;const n=performance.now(),m=e.clientX-lx;x+=m;v=mix(v,m/Math.max(8,n-lt)*1000,.4);lx=e.clientX;lt=n};
+  box.onlostpointercapture=box.onpointerup=box.onpointercancel=()=>{if(drag&&performance.now()-lt>90)v=0;drag=false;box.classList.remove('drag')};
+  requestAnimationFrame(function go(n){
+    requestAnimationFrame(go);const dt=Math.min(.05,(n-prev)/1000);prev=n;if(!seen)return;
+    if(!drag){v+=((calm||over?0:-55)-v)*(1-Math.exp(-2.6*dt));x+=v*dt}
+    const w=set.length*(set[1].offsetLeft-set[0].offsetLeft);x=((x%w)-w)%w;reel.style.transform=`translate3d(${x}px,0,0)`;
+  });
+}
+
+/* Booking */
+function letter(){
+  const v=id=>$('#'+id).value.trim(),d=v('tgl')?new Date(v('tgl')+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'(belum pasti)';
+  return`Halo Oza, aku mau mengundangmu ke ${v('acara')} di ${v('kota')||'(kota belum pasti)'} tanggal ${d} untuk sekitar ${v('tamu')||'(belum pasti)'} tamu.`;
+}
+$('#form').onsubmit=e=>{e.preventDefault();location.href='mailto:pedastv@gmail.com?subject='+encodeURIComponent('Booking Oza The Mentalist')+'&body='+encodeURIComponent(letter())};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(letter());$('#copy').textContent='Pesan tersalin'}catch{prompt('Salin pesan ini:',letter())}};
+
+(async()=>{
+  try{await Promise.race([document.fonts.load('40px Gloock'),new Promise(r=>setTimeout(r,1500))])}catch{}
+  person=figure();
+  if(FOTO)try{const i=new Image();i.src=FOTO;await i.decode();const c=paper(1050,1200),x=c.getContext('2d'),q=new Path2D(SIL);x.translate(26,-60);x.scale(.93,.93);x.clip(q);x.drawImage(i,0,0);const g=x.createLinearGradient(30,0,1010,0);g.addColorStop(0,'#ff9a6b');g.addColorStop(.4,'#5a0f1a');g.addColorStop(.6,'#5a0f1a');g.addColorStop(1,'#ff3a48');x.globalCompositeOperation='multiply';x.filter='blur(3px)';x.lineWidth=15;x.strokeStyle='#1c0d0c';x.stroke(q);x.globalCompositeOperation='screen';x.globalAlpha=.75;x.filter='blur(14px)';x.lineWidth=26;x.strokeStyle=g;x.stroke(q);person=c;document.body.classList.add('foto')}catch{}
+  size();addEventListener('resize',size);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
